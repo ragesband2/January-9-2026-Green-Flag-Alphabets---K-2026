@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Flag Alphabets - K 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .year {
+            font-size: 2rem;
+            color: #FFD700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .table-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        th {
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .statement {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .statement:hover {
+            color: #FFD700;
+            transform: translateX(5px);
+        }
+        
+        .statement.playing {
+            color: #4CAF50;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .image-container {
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .k-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: hueRotate 2s ease infinite alternate, glow 2s ease infinite alternate;
+        }
+        
+        @keyframes hueRotate {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            100% { filter: hue-rotate(180deg) saturate(150%); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #4CAF50; }
+            50% { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #4CAF50; }
+            100% { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #8BC34A; }
+        }
+        
+        .controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+        
+        .voice-indicator.male {
+            background: #3498db;
+        }
+        
+        .voice-indicator.female {
+            background: #e91e63;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Green Flag Alphabets</h1>
+            <div class="year">K - 2026</div>
+        </header>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Pahayag</th>
+                        <th>Larawan</th>
+                        <th>Boses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="statement" data-text="Kinalimutan ko na sina ex">Kinalimutan ko na sina ex</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k1/80/80.jpg" alt="K1" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="statement" data-text="Kasalukuyan">Kasalukuyan</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k2/80/80.jpg" alt="K2" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="statement" data-text="Karapat dapat">Karapat dapat</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k3/80/80.jpg" alt="K3" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="statement" data-text="Katotohanan">Katotohanan</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k4/80/80.jpg" alt="K4" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="statement" data-text="Kasalanan ni ex kaya kami nangabit">Kasalanan ni ex kaya kami nangabit</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k5/80/80.jpg" alt="K5" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="statement" data-text="Kakabit kami sa ayaw ni ex">Kakabit kami sa ayaw ni ex</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k6/80/80.jpg" alt="K6" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="statement" data-text="Kakadedma hanap ako iba">Kakadedma hanap ako iba</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k7/80/80.jpg" alt="K7" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="statement" data-text="Karelasyon si third party para toxic si ex">Karelasyon si third party para toxic si ex</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k8/80/80.jpg" alt="K8" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="statement" data-text="Kuntento kay third party hindi kay ex">Kuntento kay third party hindi kay ex</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k9/80/80.jpg" alt="K9" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="statement" data-text="Kuntento sa polygamy">Kuntento sa polygamy</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k10/80/80.jpg" alt="K10" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="statement" data-text="Kuntento sa open vs. close relationship">Kuntento sa open vs. close relationship</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k11/80/80.jpg" alt="K11" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="statement" data-text="Kuntento lahat loyal share">Kuntento lahat loyal share</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k12/80/80.jpg" alt="K12" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="statement" data-text="Kausapin maayos">Kausapin maayos</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k13/80/80.jpg" alt="K13" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="statement" data-text="Kailangan sila sa puso at buhay ko">Kailangan sila sa puso at buhay ko</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k14/80/80.jpg" alt="K14" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="statement" data-text="Kailangan ako sa isipan nila">Kailangan ako sa isipan nila</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k15/80/80.jpg" alt="K15" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="statement" data-text="Kailangan sila hanapin ako">Kailangan sila hanapin ako</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k16/80/80.jpg" alt="K16" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="statement" data-text="Kailangan ko sila sa alaala ko">Kailangan ko sila sa alaala ko</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k17/80/80.jpg" alt="K17" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="statement" data-text="Kailangan ko si concubinage hindi si adultery">Kailangan ko si concubinage hindi si adultery</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k18/80/80.jpg" alt="K18" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="statement" data-text="Komunikasyon palagi walang selos sila">Komunikasyon palagi walang selos sila</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k19/80/80.jpg" alt="K19" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="statement" data-text="Kinilig mahal ko sila">Kinilig mahal ko sila</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k20/80/80.jpg" alt="K20" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="statement" data-text="Kagandahang-loob">Kagandahang-loob</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k21/80/80.jpg" alt="K21" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="statement" data-text="Kasunduan sila yun walang iba">Kasunduan sila yun walang iba</td>
+                        <td><div class="image-container"><img src="https://picsum.photos/seed/k22/80/80.jpg" alt="K22" class="k-image"></div></td>
+                        <td><span class="voice-indicator"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="controls">
+            <button id="playAll">I-play Lahat</button>
+            <button id="stopAll">Itigil Lahat</button>
+            <button id="toggleVoice">Lipat ng Boses</button>
+        </div>
+        
+        <footer>
+            <p>© 2026 Green Flag Alphabets. Lahat ng karapatan ay nakalaan.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const statements = document.querySelectorAll('.statement');
+            const playAllBtn = document.getElementById('playAll');
+            const stopAllBtn = document.getElementById('stopAll');
+            const toggleVoiceBtn = document.getElementById('toggleVoice');
+            
+            let currentVoiceIndex = 0;
+            let voices = [];
+            let maleVoice = null;
+            let femaleVoice = null;
+            let currentVoiceType = 'male'; // Start with male voice
+            let currentSpeech = null;
+            
+            // Load voices
+            function loadVoices() {
+                voices = window.speechSynthesis.getVoices();
+                
+                // Find male and female voices
+                maleVoice = voices.find(voice => 
+                    voice.name.includes('Male') || 
+                    voice.name.includes('male') || 
+                    voice.name.includes('David') ||
+                    voice.name.includes('Google US English Male')
+                );
+                
+                femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.includes('female') || 
+                    voice.name.includes('Karen') ||
+                    voice.name.includes('Google US English Female')
+                );
+                
+                // If no specific male/female voices found, use defaults
+                if (!maleVoice && voices.length > 0) maleVoice = voices[0];
+                if (!femaleVoice && voices.length > 1) femaleVoice = voices[1];
+                else if (!femaleVoice && voices.length > 0) femaleVoice = voices[0];
+            }
+            
+            // Initial load of voices
+            loadVoices();
+            
+            // Reload voices when they change
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Speak text function
+            function speakText(text, statementElement, voiceIndicator) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                // Create new speech synthesis utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set language to Filipino (Tagalog)
+                utterance.lang = 'tl-PH';
+                
+                // Set voice based on current voice type
+                if (currentVoiceType === 'male' && maleVoice) {
+                    utterance.voice = maleVoice;
+                    voiceIndicator.className = 'voice-indicator male';
+                } else if (currentVoiceType === 'female' && femaleVoice) {
+                    utterance.voice = femaleVoice;
+                    voiceIndicator.className = 'voice-indicator female';
+                }
+                
+                // Set speech rate and pitch
+                utterance.rate = 0.9;
+                utterance.pitch = currentVoiceType === 'male' ? 0.8 : 1.2;
+                
+                // Add event listeners
+                utterance.onstart = function() {
+                    statementElement.classList.add('playing');
+                };
+                
+                utterance.onend = function() {
+                    statementElement.classList.remove('playing');
+                    voiceIndicator.className = 'voice-indicator';
+                };
+                
+                utterance.onerror = function(event) {
+                    console.error('Speech error:', event);
+                    statementElement.classList.remove('playing');
+                    voiceIndicator.className = 'voice-indicator';
+                };
+                
+                // Speak the text
+                currentSpeech = utterance;
+                window.speechSynthesis.speak(utterance);
+            }
+            
+            // Add click event to each statement
+            statements.forEach(statement => {
+                statement.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    const voiceIndicator = this.parentElement.nextElementSibling.nextElementSibling.querySelector('.voice-indicator');
+                    speakText(text, this, voiceIndicator);
+                });
+            });
+            
+            // Play all statements
+            playAllBtn.addEventListener('click', function() {
+                let index = 0;
+                
+                function playNext() {
+                    if (index < statements.length) {
+                        const statement = statements[index];
+                        const text = statement.getAttribute('data-text');
+                        const voiceIndicator = statement.parentElement.nextElementSibling.nextElementSibling.querySelector('.voice-indicator');
+                        
+                        speakText(text, statement, voiceIndicator);
+                        
+                        // Move to next statement after current one finishes
+                        setTimeout(() => {
+                            index++;
+                            playNext();
+                        }, 3000); // Adjust timing based on text length
+                    }
+                }
+                
+                playNext();
+            });
+            
+            // Stop all speech
+            stopAllBtn.addEventListener('click', function() {
+                window.speechSynthesis.cancel();
+                statements.forEach(statement => {
+                    statement.classList.remove('playing');
+                });
+                document.querySelectorAll('.voice-indicator').forEach(indicator => {
+                    indicator.className = 'voice-indicator';
+                });
+            });
+            
+            // Toggle between male and female voice
+            toggleVoiceBtn.addEventListener('click', function() {
+                currentVoiceType = currentVoiceType === 'male' ? 'female' : 'male';
+                this.textContent = currentVoiceType === 'male' ? 'Lipat sa Babae' : 'Lipat sa Lalaki';
+            });
+        });
+    </script>
+</body>
+</html>
